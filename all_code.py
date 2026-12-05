@@ -139,7 +139,45 @@ runloop.run(main())
 
 #----
 
-#Exploding Seeds - Mission 4 - Left side run
+## Run 3 - Keystone Species
+## @author: Dhriti Kolla
+## Team MADBots, 2026
+
+import runloop
+from hub import port
+import motor_pair
+import motor
+
+async def main():
+    # write your code here
+
+    motor_pair.pair(motor_pair.PAIR_1, port.B, port.D)
+
+    # moveing forward
+    await motor_pair.move_for_degrees(motor_pair.PAIR_1,1400, 0, velocity=600)
+    # Turning slightly right
+    await motor_pair.move_tank_for_degrees(motor_pair.PAIR_1,60,500,-500)
+    # Moving forward
+    await motor_pair.move_for_degrees(motor_pair.PAIR_1,500,0,velocity=500)
+    await motor_pair.move_tank_for_degrees(motor_pair.PAIR_1,200,500,-500)
+    await motor_pair.move_for_degrees(motor_pair.PAIR_1,250,0)
+
+    await motor_pair.move_for_degrees(motor_pair.PAIR_1,-30,0)
+
+
+    await motor.run_for_degrees(port.F,400,200)
+    await motor.run_for_degrees(port.F,-400,200)
+    await motor_pair.move_for_degrees(motor_pair.PAIR_1,-40,0)
+    await motor_pair.move_tank_for_degrees(motor_pair.PAIR_1,500,-500,0)
+
+    await motor_pair.move_for_degrees(motor_pair.PAIR_1,1900,-1,velocity=1000)
+
+
+runloop.run(main())
+
+# ------
+
+#Run 4 - Exploding Seeds - Mission 4 - Left side run
 #Coder(s) Mansi
 #Team MADBots, 2026
 from hub import port
